@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tengo algo que decirte...</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ff6ec4,#7873f5);
+    font-family:Arial, sans-serif;
+}
+
+#boton{
+    padding:20px 40px;
+    border:none;
+    border-radius:15px;
+    font-size:24px;
+    cursor:pointer;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    transition:.3s;
+}
+
+#boton:hover{
+    transform:scale(1.08);
+}
+
+#mensaje{
+    display:none;
+    position:absolute;
+    text-align:center;
+    color:white;
+    font-weight:bold;
+    text-shadow:3px 3px 10px rgba(0,0,0,.4);
+    animation:aparecer 1s ease forwards;
+}
+
+#mensaje h1{
+    font-size:clamp(40px,8vw,90px);
+}
+
+#mensaje p{
+    margin-top:20px;
+    font-size:clamp(20px,4vw,35px);
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:scale(.2);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.confeti{
+    position:absolute;
+    width:12px;
+    height:12px;
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="boton" onclick="mostrarSorpresa()">
+    Haz clic aquí ❤️
+</button>
+
+<div id="mensaje">
+    <h1>TE QUIERO DEJAR<br>COMO PAVO RELLENO</h1>
+    <p>🥴🥴</p>
+</div>
+
+<script>
+function mostrarSorpresa(){
+
+    document.getElementById("boton").style.display="none";
+    document.getElementById("mensaje").style.display="block";
+
+    for(let i=0;i<150;i++){
+
+        let c=document.createElement("div");
+        c.classList.add("confeti");
+
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-20px";
+
+        c.style.background=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        c.style.animationDuration=
+        (2+Math.random()*3)+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },5000);
+    }
+}
+</script>
+
+</body>
+</html>
